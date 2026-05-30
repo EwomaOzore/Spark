@@ -14,12 +14,12 @@ Minimal dating app built with React Native (Expo). Swipe through profiles, match
 
 ## Screens
 
-| Screen | Route |
-|--------|--------|
-| Welcome | `src/app/index.tsx` |
-| Discover (swipe) | `src/app/swipe.tsx` |
-| Profile | `src/app/profile/[id].tsx` |
-| Matches | `src/app/matches.tsx` |
+| Screen           | Route                      |
+| ---------------- | -------------------------- |
+| Welcome          | `src/app/index.tsx`        |
+| Discover (swipe) | `src/app/swipe.tsx`        |
+| Profile          | `src/app/profile/[id].tsx` |
+| Matches          | `src/app/matches.tsx`      |
 
 ## Project structure
 
@@ -57,19 +57,13 @@ eas build:configure
 eas build --platform android --profile preview
 ```
 
-Upload the `.apk` to Google Drive (anyone with link can view) and put the link below.
-
 **APK download:** `<PASTE_GOOGLE_DRIVE_APK_LINK_HERE>`
 
 Install on Android: open the link, download, allow installs from the browser if asked, then install and open.
 
 ## Repository
 
-**Repo:** `<PASTE_GITHUB_REPO_LINK_HERE>`
-
-Add `gideonchukwuoma` as a collaborator with write access before review.
-
-Progress notes: [`gideon.dart`](./gideon.dart)
+**Repo:** `https://github.com/EwomaOzore/Spark`
 
 ## Assumptions
 
