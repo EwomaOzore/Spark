@@ -1,4 +1,5 @@
 import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, shadows, spacing } from '@/theme';
+import { colors, gradients, radius, shadows, spacing } from '@/theme';
 
 import { Text } from './Text';
 
@@ -21,7 +22,6 @@ export interface ButtonProps extends Omit<PressableProps, 'style'> {
   size?: Size;
   loading?: boolean;
   fullWidth?: boolean;
-  /** Optional leading element, e.g. an icon. */
   leading?: React.ReactNode;
   style?: ViewStyle;
 }
@@ -45,6 +45,51 @@ export function Button({
     onPress?.(event);
   };
 
+  const inner = loading ? (
+    <ActivityIndicator
+      color={variant === 'primary' ? colors.textInverse : colors.accent}
+    />
+  ) : (
+    <View style={styles.content}>
+      {leading}
+      <Text variant="bodyStrong" color={labelColor[variant]} style={styles.label}>
+        {label}
+      </Text>
+    </View>
+  );
+
+  if (variant === 'primary') {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled, busy: loading }}
+        disabled={isDisabled}
+        onPress={handlePress}
+        style={({ pressed }) => [
+          fullWidth && styles.fullWidth,
+          pressed && !isDisabled && styles.pressed,
+          isDisabled && styles.disabled,
+          style,
+        ]}
+        {...rest}
+      >
+        <LinearGradient
+          colors={[...gradients.accent]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[
+            styles.base,
+            styles[size],
+            shadows.accent,
+            isDisabled && styles.disabled,
+          ]}
+        >
+          {inner}
+        </LinearGradient>
+      </Pressable>
+    );
+  }
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -55,7 +100,6 @@ export function Button({
         styles.base,
         styles[size],
         variantStyles[variant],
-        variant === 'primary' && shadows.floating,
         fullWidth && styles.fullWidth,
         pressed && !isDisabled && styles.pressed,
         isDisabled && styles.disabled,
@@ -63,32 +107,16 @@ export function Button({
       ]}
       {...rest}
     >
-      {loading ? (
-        <ActivityIndicator
-          color={variant === 'primary' ? colors.textInverse : colors.accent}
-        />
-      ) : (
-        <View style={styles.content}>
-          {leading}
-          <Text
-            variant="bodyStrong"
-            color={labelColor[variant]}
-            style={styles.label}
-          >
-            {label}
-          </Text>
-        </View>
-      )}
+      {inner}
     </Pressable>
   );
 }
 
-const variantStyles: Record<Variant, ViewStyle> = {
-  primary: { backgroundColor: colors.accent },
+const variantStyles: Record<Exclude<Variant, 'primary'>, ViewStyle> = {
   secondary: {
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.borderStrong,
+    borderWidth: 1.5,
+    borderColor: colors.border,
   },
   ghost: { backgroundColor: 'transparent' },
 };
@@ -104,12 +132,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.pill,
+    overflow: 'hidden',
   },
   md: { paddingVertical: spacing.md, paddingHorizontal: spacing.xl },
-  lg: { paddingVertical: spacing.lg, paddingHorizontal: spacing.xl },
+  lg: { paddingVertical: spacing.lg + 2, paddingHorizontal: spacing.xl },
   fullWidth: { alignSelf: 'stretch' },
   content: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   label: { textAlign: 'center' },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
+  pressed: { opacity: 0.88, transform: [{ scale: 0.98 }] },
   disabled: { opacity: 0.45 },
 });

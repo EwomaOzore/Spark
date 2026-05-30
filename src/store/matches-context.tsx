@@ -19,7 +19,6 @@ interface MatchesState {
   likedIds: string[];
   passedIds: string[];
   matchedIds: string[];
-  /** Ordered history so the most recent swipe can be undone. */
   history: SwipeRecord[];
 }
 
@@ -36,11 +35,6 @@ const initialState: MatchesState = {
   history: [],
 };
 
-/**
- * Deterministic stand-in for "this person liked you back". A real backend would
- * resolve mutual likes; here we hash the id so matches are stable across runs
- * while still feeling varied (~60-70% of right swipes match).
- */
 export function willMatch(id: string): boolean {
   let hash = 0;
   for (let i = 0; i < id.length; i += 1) {
@@ -56,9 +50,11 @@ function reducer(state: MatchesState, action: MatchesAction): MatchesState {
       return {
         ...state,
         likedIds: [...state.likedIds, action.id],
-        matchedIds: action.isMatch
-          ? [...state.matchedIds, action.id]
-          : state.matchedIds,
+        passedIds: state.passedIds.filter((id) => id !== action.id),
+        matchedIds:
+          action.isMatch && !state.matchedIds.includes(action.id)
+            ? [...state.matchedIds, action.id]
+            : state.matchedIds,
         history: [...state.history, { id: action.id, direction: 'right' }],
       };
     }
@@ -67,6 +63,8 @@ function reducer(state: MatchesState, action: MatchesAction): MatchesState {
       return {
         ...state,
         passedIds: [...state.passedIds, action.id],
+        likedIds: state.likedIds.filter((id) => id !== action.id),
+        matchedIds: state.matchedIds.filter((id) => id !== action.id),
         history: [...state.history, { id: action.id, direction: 'left' }],
       };
     }
@@ -88,7 +86,6 @@ function reducer(state: MatchesState, action: MatchesAction): MatchesState {
 }
 
 interface MatchesContextValue extends MatchesState {
-  /** Records a right swipe. Returns whether it produced a match. */
   like: (profile: Profile) => boolean;
   pass: (profile: Profile) => void;
   rewind: () => void;
@@ -117,7 +114,8 @@ export function MatchesProvider({ children }: { children: ReactNode }) {
 
   const matchedProfiles = useMemo(
     () =>
-      state.matchedIds
+      [...state.matchedIds]
+        .reverse()
         .map((id) => getProfileById(id))
         .filter((profile): profile is Profile => Boolean(profile)),
     [state.matchedIds],
@@ -142,10 +140,9 @@ export function MatchesProvider({ children }: { children: ReactNode }) {
 export function useMatches(): MatchesContextValue {
   const context = useContext(MatchesContext);
   if (!context) {
-    throw new Error('useMatches must be used within a MatchesProvider');
+    throw new Error('useMatches must be used within MatchesProvider');
   }
   return context;
 }
 
-/** Total number of profiles in the deck (handy for empty-state logic). */
 export const totalProfiles = allProfiles.length;

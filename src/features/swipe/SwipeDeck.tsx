@@ -11,17 +11,11 @@ export interface SwipeDeckHandle {
 
 interface SwipeDeckProps {
   profiles: Profile[];
-  /** Index of the current top card (owned by the parent screen). */
   index: number;
   onSwipe: (profile: Profile, direction: SwipeDirection) => void;
   onPressDetails: (profile: Profile) => void;
 }
 
-/**
- * Renders a small window of the deck (the top card plus the one behind it) and
- * forwards programmatic swipes to the active card. Keeping only two mounted
- * cards keeps gestures smooth regardless of deck size.
- */
 export const SwipeDeck = forwardRef<SwipeDeckHandle, SwipeDeckProps>(
   function SwipeDeck({ profiles, index, onSwipe, onPressDetails }, ref) {
     const topCardRef = useRef<SwipeCardHandle>(null);
@@ -30,7 +24,6 @@ export const SwipeDeck = forwardRef<SwipeDeckHandle, SwipeDeckProps>(
       swipe: (direction) => topCardRef.current?.swipe(direction),
     }));
 
-    // Two-card window; render back-to-front so the top card sits above.
     const visible = profiles
       .map((profile, i) => ({ profile, i }))
       .filter(({ i }) => i === index || i === index + 1)

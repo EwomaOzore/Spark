@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { Modal, Pressable, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -8,7 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Button, Text } from '@/components';
-import { colors, radius, shadows, spacing } from '@/theme';
+import { colors, gradients, radius, shadows, spacing } from '@/theme';
 import type { Profile } from '@/types/profile';
 
 interface MatchOverlayProps {
@@ -17,7 +18,6 @@ interface MatchOverlayProps {
   onSendMessage: (profile: Profile) => void;
 }
 
-/** Celebratory full-screen confirmation shown when a like is mutual. */
 export function MatchOverlay({ profile, onClose, onSendMessage }: MatchOverlayProps) {
   return (
     <Modal
@@ -27,13 +27,18 @@ export function MatchOverlay({ profile, onClose, onSendMessage }: MatchOverlayPr
       onRequestClose={onClose}
     >
       {profile && (
-        <Animated.View entering={FadeIn.duration(220)} style={styles.backdrop}>
-          <Animated.View entering={ZoomIn.duration(320)} style={styles.heart}>
-            <Ionicons name="heart" size={44} color={colors.accent} />
+        <LinearGradient
+          colors={[...gradients.matchBackdrop]}
+          style={styles.backdrop}
+        >
+          <Animated.View entering={ZoomIn.duration(320)} style={styles.heartRing}>
+            <View style={styles.heart}>
+              <Ionicons name="heart" size={44} color={colors.accent} />
+            </View>
           </Animated.View>
 
           <Animated.View entering={FadeInDown.delay(80)}>
-            <Text variant="display" color={colors.textInverse} center>
+            <Text variant="display" color={colors.textInverse} center style={styles.title}>
               It&apos;s a Match!
             </Text>
             <Text variant="body" color={colors.textInverse} center style={styles.subtitle}>
@@ -41,13 +46,14 @@ export function MatchOverlay({ profile, onClose, onSendMessage }: MatchOverlayPr
             </Text>
           </Animated.View>
 
-          <Animated.View entering={ZoomIn.delay(140).duration(360)}>
+          <Animated.View entering={ZoomIn.delay(140).duration(360)} style={styles.avatarWrap}>
             <Image
               source={{ uri: profile.photos[0] }}
               style={styles.avatar}
               contentFit="cover"
               transition={200}
             />
+            <View style={styles.avatarRing} />
           </Animated.View>
 
           <Animated.View entering={FadeInDown.delay(220)} style={styles.actions}>
@@ -66,9 +72,11 @@ export function MatchOverlay({ profile, onClose, onSendMessage }: MatchOverlayPr
             style={styles.close}
             hitSlop={12}
           >
-            <Ionicons name="close" size={26} color={colors.textInverse} />
+            <View style={styles.closeBtn}>
+              <Ionicons name="close" size={22} color={colors.textInverse} />
+            </View>
           </Pressable>
-        </Animated.View>
+        </LinearGradient>
       )}
     </Modal>
   );
@@ -77,29 +85,63 @@ export function MatchOverlay({ profile, onClose, onSendMessage }: MatchOverlayPr
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: colors.overlay,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xl,
     gap: spacing.xl,
   },
+  heartRing: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    borderWidth: 2,
+    borderColor: colors.glassBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   heart: {
-    width: 88,
-    height: 88,
-    borderRadius: radius.pill,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.floating,
   },
-  subtitle: { marginTop: spacing.sm, opacity: 0.9 },
+  title: { color: colors.textInverse },
+  subtitle: { marginTop: spacing.sm },
+  avatarWrap: {
+    width: 172,
+    height: 172,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   avatar: {
     width: 160,
     height: 160,
-    borderRadius: radius.pill,
+    borderRadius: 80,
     borderWidth: 4,
     borderColor: colors.surface,
   },
+  avatarRing: {
+    position: 'absolute',
+    width: 172,
+    height: 172,
+    borderRadius: 86,
+    borderWidth: 2,
+    borderColor: colors.accent,
+    opacity: 0.6,
+  },
   actions: { alignSelf: 'stretch', gap: spacing.sm, maxWidth: 420, width: '100%' },
   close: { position: 'absolute', top: spacing.xxxl, right: spacing.xl },
+  closeBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.glass,
+    borderWidth: 1,
+    borderColor: colors.glassBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

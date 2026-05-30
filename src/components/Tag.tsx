@@ -6,25 +6,30 @@ import { Text } from './Text';
 
 interface TagProps {
   label: string;
-  /** Filled red accent style vs. neutral outline. */
-  emphasis?: 'soft' | 'accent';
+  emphasis?: 'soft' | 'accent' | 'glass';
   style?: ViewStyle;
 }
 
-/** Small pill used for interests / tags. */
 export function Tag({ label, emphasis = 'soft', style }: TagProps) {
-  const accent = emphasis === 'accent';
   return (
     <View
       style={[
         styles.tag,
-        accent ? styles.accent : styles.soft,
+        emphasis === 'soft' && styles.soft,
+        emphasis === 'accent' && styles.accent,
+        emphasis === 'glass' && styles.glass,
         style,
       ]}
     >
       <Text
         variant="caption"
-        color={accent ? colors.accent : colors.textSecondary}
+        color={
+          emphasis === 'glass'
+            ? colors.textInverse
+            : emphasis === 'accent'
+              ? colors.accent
+              : colors.textSecondary
+        }
         style={styles.label}
       >
         {label}
@@ -36,11 +41,18 @@ export function Tag({ label, emphasis = 'soft', style }: TagProps) {
 const styles = StyleSheet.create({
   tag: {
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: 6,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
   soft: { backgroundColor: colors.surfaceMuted, borderColor: colors.border },
-  accent: { backgroundColor: colors.accentSoft, borderColor: colors.accentSoft },
+  accent: {
+    backgroundColor: colors.surface,
+    borderColor: colors.accent,
+  },
+  glass: {
+    backgroundColor: colors.glass,
+    borderColor: colors.glassBorder,
+  },
   label: { fontWeight: '600' },
 });

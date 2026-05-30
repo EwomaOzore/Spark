@@ -6,3 +6,5 @@ export { Screen } from './Screen';
 export { Tag } from './Tag';
 export { IconButton } from './IconButton';
 export { Header } from './Header';
+export { DecorativeBackground } from './DecorativeBackground';
+export { SparkLogo } from './SparkLogo';

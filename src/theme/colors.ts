@@ -1,34 +1,20 @@
-/**
- * Spark color palette.
- *
- * The brief asks for a strict, minimalist system: a white surface, a range of
- * greys, black for text, and a single red accent. Everything below is derived
- * from those four families so the UI stays consistent across every screen.
- */
 export const palette = {
   white: '#FFFFFF',
-  black: '#0B0B0F',
+  black: '#000000',
 
-  // Neutral grey ramp (light -> dark).
-  grey50: '#F7F7F8',
-  grey100: '#F1F1F3',
-  grey200: '#E5E5EA',
-  grey300: '#D4D4DA',
-  grey400: '#A8A8B0',
-  grey500: '#787880',
-  grey600: '#52525B',
-  grey700: '#3A3A41',
+  grey50: '#F7F7F7',
+  grey100: '#EEEEEE',
+  grey200: '#DDDDDD',
+  grey300: '#CCCCCC',
+  grey400: '#999999',
+  grey500: '#777777',
+  grey600: '#555555',
+  grey700: '#333333',
 
-  // Red accent family.
   red: '#FF335C',
   redDark: '#E11D48',
-  redSoft: '#FFE4EB',
 } as const;
 
-/**
- * Semantic tokens. Components should consume these names (e.g. `colors.accent`)
- * rather than raw palette values so the meaning of a color is always clear.
- */
 export const colors = {
   background: palette.white,
   surface: palette.white,
@@ -45,15 +31,26 @@ export const colors = {
 
   accent: palette.red,
   accentPressed: palette.redDark,
-  accentSoft: palette.redSoft,
+  accentSoft: palette.grey100,
 
-  // Swipe affordances: "like" leans on the red accent, "nope" on neutral ink,
-  // keeping us within the four-color brief.
   like: palette.red,
   nope: palette.grey700,
 
-  overlay: 'rgba(11, 11, 15, 0.55)',
-  scrim: 'rgba(11, 11, 15, 0.04)',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  scrim: 'rgba(0, 0, 0, 0.04)',
+
+  glass: 'rgba(255, 255, 255, 0.14)',
+  glassBorder: 'rgba(255, 255, 255, 0.28)',
+  glassDark: 'rgba(0, 0, 0, 0.45)',
+
+  accentGlow: 'rgba(255, 51, 92, 0.14)',
+} as const;
+
+export const gradients = {
+  accent: [palette.red, palette.redDark] as const,
+  surface: [palette.white, palette.grey50] as const,
+  cardOverlay: ['transparent', 'rgba(0,0,0,0.06)', 'rgba(0,0,0,0.85)'] as const,
+  matchBackdrop: ['rgba(0,0,0,0.78)', 'rgba(255,51,92,0.32)', 'rgba(0,0,0,0.88)'] as const,
 } as const;
 
 export type ColorToken = keyof typeof colors;

@@ -1,37 +1,36 @@
 import { StyleSheet, View, type ViewStyle } from 'react-native';
-import {
-  SafeAreaView,
-  type Edge,
-} from 'react-native-safe-area-context';
+import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { colors, layout } from '@/theme';
 
+import { DecorativeBackground } from './DecorativeBackground';
+
 interface ScreenProps {
   children: React.ReactNode;
-  /** Which edges to inset against the safe area. */
   edges?: Edge[];
-  /** Apply the standard horizontal screen padding. */
   padded?: boolean;
-  /** Centre content and cap width on large screens. */
   centerContent?: boolean;
   backgroundColor?: string;
+  ambient?: boolean | 'welcome';
   style?: ViewStyle;
 }
 
-/**
- * App-wide screen wrapper: handles safe-area insets, background color and the
- * responsive max content width so individual screens stay focused on layout.
- */
 export function Screen({
   children,
   edges = ['top', 'bottom'],
   padded = true,
   centerContent = false,
   backgroundColor = colors.background,
+  ambient = false,
   style,
 }: ScreenProps) {
+  const ambientVariant = ambient === 'welcome' ? 'welcome' : 'subtle';
+
   return (
     <SafeAreaView edges={edges} style={[styles.safe, { backgroundColor }]}>
+      {ambient ? (
+        <DecorativeBackground variant={ambientVariant} />
+      ) : null}
       <View
         style={[
           styles.container,

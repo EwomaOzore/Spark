@@ -1,31 +1,32 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import {
   Pressable,
   StyleSheet,
+  View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 
-import { colors, shadows } from '@/theme';
+import { colors, gradients, shadows } from '@/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
 interface IconButtonProps {
   icon: IconName;
   onPress?: () => void;
-  /** Diameter of the round button. */
   size?: number;
   iconSize?: number;
   color?: string;
   backgroundColor?: string;
   borderColor?: string;
+  gradient?: boolean;
   accessibilityLabel: string;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-/** Circular, elevated icon button — the core of the Tinder-style action bar. */
 export function IconButton({
   icon,
   onPress,
@@ -34,6 +35,7 @@ export function IconButton({
   color = colors.text,
   backgroundColor = colors.surface,
   borderColor,
+  gradient = false,
   accessibilityLabel,
   disabled = false,
   style,
@@ -42,6 +44,12 @@ export function IconButton({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     onPress?.();
   };
+
+  const dim = { width: size, height: size, borderRadius: size / 2 };
+
+  const inner = (
+    <Ionicons name={icon} size={iconSize ?? size * 0.4} color={color} />
+  );
 
   return (
     <Pressable
@@ -52,28 +60,42 @@ export function IconButton({
       onPress={handlePress}
       hitSlop={8}
       style={({ pressed }) => [
-        styles.button,
-        shadows.floating,
-        {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor,
-          borderColor: borderColor ?? colors.border,
-          borderWidth: borderColor ? 1.5 : StyleSheet.hairlineWidth,
-        },
         pressed && !disabled && styles.pressed,
         disabled && styles.disabled,
         style,
       ]}
     >
-      <Ionicons name={icon} size={iconSize ?? size * 0.42} color={color} />
+      {gradient ? (
+        <LinearGradient
+          colors={[...gradients.accent]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.circle, dim, shadows.accent]}
+        >
+          {inner}
+        </LinearGradient>
+      ) : (
+        <View
+          style={[
+            styles.circle,
+            dim,
+            shadows.floating,
+            {
+              backgroundColor,
+              borderColor: borderColor ?? colors.border,
+              borderWidth: borderColor ? 2 : 1,
+            },
+          ]}
+        >
+          {inner}
+        </View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  button: { alignItems: 'center', justifyContent: 'center' },
-  pressed: { transform: [{ scale: 0.92 }], opacity: 0.9 },
+  circle: { alignItems: 'center', justifyContent: 'center' },
+  pressed: { transform: [{ scale: 0.92 }] },
   disabled: { opacity: 0.4 },
 });

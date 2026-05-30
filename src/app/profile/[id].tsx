@@ -14,55 +14,82 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { Button, Header, Tag, Text } from '@/components';
 import { getProfileById } from '@/data/profiles';
+import { MatchOverlay } from '@/features/swipe';
 import { useMatches } from '@/store/matches-context';
-import { colors, layout, radius, shadows, spacing } from '@/theme';
+import { colors, fonts, layout, radius, shadows, spacing } from '@/theme';
 
 const GALLERY_HEIGHT = 460;
+
+interface ChatMessage {
+  id: string;
+  text: string;
+  sentAt: number;
+}
+
+function formatSentTime(timestamp: number): string {
+  return new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(new Date(timestamp));
+}
 
 export default function ProfileDetailsScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const profile = useMemo(() => getProfileById(id), [id]);
 
-  const { matchedIds, likedIds, like } = useMatches();
+  const { matchedIds, likedIds, like, pass } = useMatches();
   const galleryRef = useRef<ScrollView>(null);
   const { width } = useWindowDimensions();
   const galleryWidth = Math.min(width, layout.maxContentWidth);
+  const insets = useSafeAreaInsets();
 
   const [photoIndex, setPhotoIndex] = useState(0);
   const [draft, setDraft] = useState('');
-  const [sentMessage, setSentMessage] = useState<string | null>(null);
-
-  // Local mirror so liking from this screen reflects instantly.
-  const [locallyMatched, setLocallyMatched] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [matchCelebration, setMatchCelebration] = useState(false);
 
   if (!profile) {
     return <MissingProfile onBack={() => router.back()} />;
   }
 
-  const isMatched = matchedIds.includes(profile.id) || locallyMatched;
-  const isLiked = likedIds.includes(profile.id) || locallyMatched;
+  const isMatched = matchedIds.includes(profile.id);
+  const isLiked = likedIds.includes(profile.id);
 
   const handleLike = () => {
+    if (isLiked) {
+      return;
+    }
     const matched = like(profile);
     if (matched) {
-      setLocallyMatched(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
         () => {},
       );
+      setMatchCelebration(true);
     } else {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     }
   };
 
+  const handlePass = () => {
+    if (!isLiked) {
+      pass(profile);
+    }
+    router.back();
+  };
+
   const handleSend = () => {
     const trimmed = draft.trim();
     if (!trimmed) return;
-    setSentMessage(trimmed);
+    setMessages((prev) => [
+      ...prev,
+      { id: `${Date.now()}-${prev.length}`, text: trimmed, sentAt: Date.now() },
+    ]);
     setDraft('');
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
@@ -74,16 +101,18 @@ export default function ProfileDetailsScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={styles.flex}
+      style={styles.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <View style={styles.flex}>
-        <ScrollView
-          style={styles.flex}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-        >
-          {/* Photo gallery */}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: insets.bottom + spacing.md },
+        ]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
           <View style={[styles.gallery, { height: GALLERY_HEIGHT }]}>
             <ScrollView
               ref={galleryRef}
@@ -107,7 +136,7 @@ export default function ProfileDetailsScreen() {
             </ScrollView>
 
             <LinearGradient
-              colors={['rgba(11,11,15,0.45)', 'transparent']}
+              colors={['rgba(0,0,0,0.45)', 'transparent']}
               style={styles.galleryTopGradient}
               pointerEvents="none"
             />
@@ -124,7 +153,11 @@ export default function ProfileDetailsScreen() {
             )}
 
             <View style={styles.galleryHeader}>
-              <Header onBack={() => router.back()} backIcon="chevron-back" />
+              <Header
+                onBack={() => router.back()}
+                backIcon="chevron-back"
+                transparent
+              />
             </View>
 
             {isMatched && (
@@ -137,7 +170,6 @@ export default function ProfileDetailsScreen() {
             )}
           </View>
 
-          {/* Detail card */}
           <Animated.View entering={FadeInDown.duration(400)} style={styles.body}>
             {isMatched && (
               <View style={styles.matchBanner}>
@@ -191,69 +223,103 @@ export default function ProfileDetailsScreen() {
               </View>
             </Section>
 
-            {sentMessage && (
-              <Animated.View entering={FadeInDown} style={styles.sentBubbleWrap}>
-                <View style={styles.sentBubble}>
-                  <Text variant="body" color={colors.textInverse}>
-                    {sentMessage}
-                  </Text>
+            {messages.length > 0 && (
+              <Section title="Messages">
+                <View style={styles.thread}>
+                  {messages.map((message) => (
+                    <Animated.View
+                      key={message.id}
+                      entering={FadeInDown.duration(280)}
+                      style={styles.sentBubbleWrap}
+                    >
+                      <View style={styles.sentBubble}>
+                        <Text variant="body" color={colors.textInverse}>
+                          {message.text}
+                        </Text>
+                      </View>
+                      <Text variant="caption" color={colors.textMuted} style={styles.sentMeta}>
+                        Sent • {formatSentTime(message.sentAt)}
+                      </Text>
+                    </Animated.View>
+                  ))}
                 </View>
-                <Text variant="caption" color={colors.textMuted} style={styles.sentMeta}>
-                  Delivered • just now
-                </Text>
-              </Animated.View>
+              </Section>
             )}
-          </Animated.View>
-        </ScrollView>
 
-        {/* Bottom action area */}
-        <View style={styles.footer}>
-          {isMatched ? (
-            <View style={styles.composer}>
-              <TextInput
-                value={draft}
-                onChangeText={setDraft}
-                placeholder={`Message ${profile.name}…`}
-                placeholderTextColor={colors.textMuted}
-                style={styles.input}
-                multiline
-                accessibilityLabel="Message input"
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Send message"
-                onPress={handleSend}
-                disabled={!draft.trim()}
-                style={[styles.sendButton, !draft.trim() && styles.sendDisabled]}
-              >
-                <Ionicons name="send" size={20} color={colors.textInverse} />
-              </Pressable>
+            <View style={styles.footer}>
+              {isMatched ? (
+                <View style={styles.composer}>
+                  <TextInput
+                    value={draft}
+                    onChangeText={setDraft}
+                    placeholder={`Message ${profile.name}…`}
+                    placeholderTextColor={colors.textMuted}
+                    style={styles.input}
+                    multiline
+                    accessibilityLabel="Message input"
+                  />
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Send message"
+                    onPress={handleSend}
+                    disabled={!draft.trim()}
+                    style={[styles.sendButton, !draft.trim() && styles.sendDisabled]}
+                  >
+                    <Ionicons name="send" size={20} color={colors.textInverse} />
+                  </Pressable>
+                </View>
+              ) : isLiked ? (
+                <View style={styles.likeSentFooter}>
+                  <View style={styles.likeSentBanner}>
+                    <Ionicons name="heart-outline" size={20} color={colors.accent} />
+                    <View style={styles.flex}>
+                      <Text variant="bodyStrong">Like sent</Text>
+                      <Text variant="caption" color={colors.textSecondary}>
+                        If {profile.name} likes you back, they will appear under Your
+                        Matches.
+                      </Text>
+                    </View>
+                  </View>
+                  <Button
+                    label="Back to Discover"
+                    variant="secondary"
+                    onPress={() => router.back()}
+                  />
+                </View>
+              ) : (
+                <View style={styles.decisionRow}>
+                  <Button
+                    label="Pass"
+                    variant="secondary"
+                    onPress={handlePass}
+                    style={styles.flex}
+                  />
+                  <Button
+                    label="Like"
+                    leading={
+                      <Ionicons name="heart" size={18} color={colors.textInverse} />
+                    }
+                    onPress={handleLike}
+                    style={styles.flex}
+                  />
+                </View>
+              )}
             </View>
-          ) : (
-            <View style={styles.decisionRow}>
-              <Button
-                label="Pass"
-                variant="secondary"
-                onPress={() => router.back()}
-                style={styles.flex}
-              />
-              <Button
-                label="Like"
-                leading={<Ionicons name="heart" size={18} color={colors.textInverse} />}
-                onPress={handleLike}
-                style={styles.flex}
-              />
-            </View>
-          )}
-        </View>
-      </View>
+          </Animated.View>
+      </ScrollView>
+
+      <MatchOverlay
+        profile={matchCelebration ? profile : null}
+        onClose={() => setMatchCelebration(false)}
+        onSendMessage={() => setMatchCelebration(false)}
+      />
     </KeyboardAvoidingView>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <View style={styles.section}>
+    <View style={styles.sectionCard}>
       <Text variant="overline">{title}</Text>
       {children}
     </View>
@@ -277,7 +343,9 @@ function MissingProfile({ onBack }: { onBack: () => void }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  scrollContent: { paddingBottom: spacing.xxxl },
+  screen: { flex: 1, backgroundColor: colors.surface },
+  scroll: { flex: 1, backgroundColor: colors.surface },
+  scrollContent: { flexGrow: 1 },
   gallery: { backgroundColor: colors.surfaceMuted },
   galleryTopGradient: { position: 'absolute', top: 0, left: 0, right: 0, height: 120 },
   galleryHeader: {
@@ -297,7 +365,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: 'rgba(255,255,255,0.45)',
+    backgroundColor: colors.glassBorder,
   },
   dotActive: { backgroundColor: colors.textInverse, width: 22 },
   matchPill: {
@@ -315,16 +383,18 @@ const styles = StyleSheet.create({
   },
   matchPillText: { fontWeight: '700' },
   body: {
+    flex: 1,
     backgroundColor: colors.surface,
-    marginTop: -spacing.xl,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
+    marginTop: -spacing.xxl,
+    borderTopLeftRadius: radius.xxl,
+    borderTopRightRadius: radius.xxl,
     paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.xl,
+    paddingTop: spacing.xxl,
     gap: spacing.lg,
     maxWidth: layout.maxContentWidth,
     width: '100%',
     alignSelf: 'center',
+    overflow: 'hidden',
   },
   matchBanner: {
     flexDirection: 'row',
@@ -354,8 +424,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
-  section: { gap: spacing.sm },
+  sectionCard: {
+    gap: spacing.sm,
+    padding: spacing.lg,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surfaceMuted,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  thread: { gap: spacing.md },
   sentBubbleWrap: { alignItems: 'flex-end', gap: spacing.xs },
   sentBubble: {
     backgroundColor: colors.accent,
@@ -367,12 +445,10 @@ const styles = StyleSheet.create({
   },
   sentMeta: { marginRight: spacing.xs },
   footer: {
+    marginTop: spacing.lg,
+    paddingTop: spacing.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.md,
-    paddingBottom: Platform.OS === 'ios' ? spacing.xxl : spacing.lg,
   },
   decisionRow: {
     flexDirection: 'row',
@@ -380,6 +456,22 @@ const styles = StyleSheet.create({
     maxWidth: layout.maxContentWidth,
     width: '100%',
     alignSelf: 'center',
+  },
+  likeSentFooter: {
+    gap: spacing.md,
+    maxWidth: layout.maxContentWidth,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  likeSentBanner: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.lg,
+    backgroundColor: colors.accentSoft,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   composer: {
     flexDirection: 'row',
@@ -399,6 +491,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.md,
     fontSize: 16,
+    fontFamily: fonts.regular,
     color: colors.text,
     borderWidth: 1,
     borderColor: colors.border,

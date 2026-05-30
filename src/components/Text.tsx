@@ -8,10 +8,6 @@ export interface TextProps extends RNTextProps {
   center?: boolean;
 }
 
-/**
- * Single source of truth for text. Pick a `variant` from the type scale instead
- * of hand-setting font sizes, so typography stays consistent everywhere.
- */
 export function Text({
   variant = 'body',
   color,

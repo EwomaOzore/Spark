@@ -1,80 +1,74 @@
 [
   {
-    "id": "p1",
-    "name": "Amara",
-    "age": 27,
-    "distance": "2 km away",
-    "occupation": "Product Designer",
-    "bio": "Designing calm interfaces by day, chasing sunsets by evening. Tell me your favourite playlist.",
-    "interests": ["Design", "Coffee", "Hiking", "Vinyl"],
-    "photos": [
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900&q=80&auto=format&fit=crop"
-    ]
-  },
-  {
-    "id": "p2",
-    "name": "Daniel",
-    "age": 30,
-    "distance": "5 km away",
-    "occupation": "Software Engineer",
-    "bio": "Backend by trade, barista at heart. I will absolutely lose at chess but enjoy it anyway.",
-    "interests": ["Coffee", "Chess", "Running", "Jazz"],
-    "photos": [
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop"
-    ]
-  },
-  {
-    "id": "p3",
-    "name": "Sofia",
-    "age": 25,
-    "distance": "1 km away",
-    "occupation": "Photographer",
-    "bio": "Collector of golden-hour photos and overpriced plants. Looking for a museum buddy.",
-    "interests": ["Photography", "Art", "Plants", "Travel"],
-    "photos": [
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=80&auto=format&fit=crop"
-    ]
-  },
-  {
-    "id": "p4",
-    "name": "Marcus",
-    "age": 29,
-    "distance": "8 km away",
-    "occupation": "Chef",
-    "bio": "I cook for a living and will judge your favourite restaurant (gently). Pasta is my love language.",
-    "interests": ["Cooking", "Wine", "Cycling", "Markets"],
-    "photos": [
-      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=900&q=80&auto=format&fit=crop"
-    ]
-  },
-  {
     "id": "p5",
     "name": "Lola",
     "age": 26,
     "distance": "3 km away",
     "occupation": "Music Producer",
     "bio": "Making beats and breaking hearts (kidding). Bring me to a live show and I am yours.",
-    "interests": ["Music", "Festivals", "Yoga", "Tacos"],
+    "interests": [
+      "Music",
+      "Festivals",
+      "Yoga",
+      "Tacos"
+    ],
     "photos": [
       "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&q=80&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop"
     ]
   },
   {
-    "id": "p6",
-    "name": "Noah",
-    "age": 28,
-    "distance": "6 km away",
-    "occupation": "Architect",
-    "bio": "I notice good light and bad parking. Weekend trips and long walks are my reset button.",
-    "interests": ["Architecture", "Climbing", "Film", "Espresso"],
+    "id": "p1",
+    "name": "Amara",
+    "age": 27,
+    "distance": "2 km away",
+    "occupation": "Product Designer",
+    "bio": "Designing calm interfaces by day, chasing sunsets by evening. Tell me your favourite playlist.",
+    "interests": [
+      "Design",
+      "Coffee",
+      "Hiking",
+      "Vinyl"
+    ],
     "photos": [
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1463453091185-61582044d556?w=900&q=80&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1644152993066-9b9ee687930d?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1644152993066-9b9ee687930d?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ]
+  },
+  {
+    "id": "p11",
+    "name": "Zainab",
+    "age": 25,
+    "distance": "4 km away",
+    "occupation": "Medical Doctor · Abuja",
+    "bio": "Quiet mornings, loud playlists. Looking for good conversation and someone who does not mind a long drive to Zuma Rock.",
+    "interests": [
+      "Medicine",
+      "Reading",
+      "Afrobeats",
+      "Hiking"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1602342323893-b11f757957c9?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1602342323893-b11f757957c9?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ]
+  },
+  {
+    "id": "p12",
+    "name": "Emeka",
+    "age": 29,
+    "distance": "7 km away",
+    "occupation": "Creative Director · Port Harcourt",
+    "bio": "Brand stories by day, film nights by weekend. I will sell you on Nollywood classics and a proper pepper soup.",
+    "interests": [
+      "Film",
+      "Design",
+      "Cooking",
+      "Comedy"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1723221890385-6949a72be9da?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1723221890385-6949a72be9da?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ]
   },
   {
@@ -84,10 +78,141 @@
     "distance": "4 km away",
     "occupation": "Medical Resident",
     "bio": "Caffeine-powered and weirdly competitive at board games. Looking for someone to explore the city with.",
-    "interests": ["Board games", "Brunch", "Dogs", "Books"],
+    "interests": [
+      "Board games",
+      "Brunch",
+      "Dogs",
+      "Books"
+    ],
     "photos": [
       "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=900&q=80&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p2",
+    "name": "Daniel",
+    "age": 30,
+    "distance": "5 km away",
+    "occupation": "Software Engineer",
+    "bio": "Backend by trade, barista at heart. I will absolutely lose at chess but enjoy it anyway.",
+    "interests": [
+      "Coffee",
+      "Chess",
+      "Running",
+      "Jazz"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p9",
+    "name": "Adaeze",
+    "age": 26,
+    "distance": "3 km away",
+    "occupation": "Fashion Stylist · Lagos",
+    "bio": "Lagos born and bred. Weekend market runs, owambe-ready fits, and debating who makes the best jollof.",
+    "interests": [
+      "Fashion",
+      "Afrobeats",
+      "Food",
+      "Photography"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583394838337-acd19748fc01?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p6",
+    "name": "Noah",
+    "age": 28,
+    "distance": "6 km away",
+    "occupation": "Architect",
+    "bio": "I notice good light and bad parking. Weekend trips and long walks are my reset button.",
+    "interests": [
+      "Architecture",
+      "Climbing",
+      "Film",
+      "Espresso"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1463453091185-61582044d556?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p3",
+    "name": "Sofia",
+    "age": 25,
+    "distance": "1 km away",
+    "occupation": "Photographer",
+    "bio": "Collector of golden-hour photos and overpriced plants. Looking for a museum buddy.",
+    "interests": [
+      "Photography",
+      "Art",
+      "Plants",
+      "Travel"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p14",
+    "name": "Chidi",
+    "age": 30,
+    "distance": "5 km away",
+    "occupation": "Civil Engineer · Lagos",
+    "bio": "Structures that stand, playlists that slap. Low-key chef, high-key foodie — yes, the jollof conversation matters.",
+    "interests": [
+      "Engineering",
+      "Cooking",
+      "Afrobeats",
+      "Fitness"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1672675225389-4d7b6f231f5b?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1672675225389-4d7b6f231f5b?q=80&w=1335&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ]
+  },
+  {
+    "id": "p10",
+    "name": "Tunde",
+    "age": 28,
+    "distance": "6 km away",
+    "occupation": "Product Manager · Lagos",
+    "bio": "Building fintech that actually works for everyday people. Football on Saturdays, suya on Sundays.",
+    "interests": [
+      "Tech",
+      "Football",
+      "Podcasts",
+      "Travel"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1620932934088-fbdb2920e484?q=80&w=1365&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1620932934088-fbdb2920e484?q=80&w=1365&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    ]
+  },
+  {
+    "id": "p13",
+    "name": "Funke",
+    "age": 27,
+    "distance": "2 km away",
+    "occupation": "UX Researcher · Lagos",
+    "bio": "I ask too many questions for a living. Beach sunsets, amala debates, and finding the best live music in the city.",
+    "interests": [
+      "UX",
+      "Live music",
+      "Beach",
+      "Food"
+    ],
+    "photos": [
+      "https://plus.unsplash.com/premium_photo-1690038783739-280b38b3ebff?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://plus.unsplash.com/premium_photo-1690038783739-280b38b3ebff?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     ]
   },
   {
@@ -97,10 +222,33 @@
     "distance": "9 km away",
     "occupation": "Startup Founder",
     "bio": "Building something small but mighty. I make a great flat white and an even better road-trip playlist.",
-    "interests": ["Startups", "Surfing", "Coffee", "Podcasts"],
+    "interests": [
+      "Startups",
+      "Surfing",
+      "Coffee",
+      "Podcasts"
+    ],
     "photos": [
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=80&auto=format&fit=crop",
       "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=900&q=80&auto=format&fit=crop"
+    ]
+  },
+  {
+    "id": "p4",
+    "name": "Marcus",
+    "age": 29,
+    "distance": "8 km away",
+    "occupation": "Chef",
+    "bio": "I cook for a living and will judge your favourite restaurant (gently). Pasta is my love language.",
+    "interests": [
+      "Cooking",
+      "Wine",
+      "Cycling",
+      "Markets"
+    ],
+    "photos": [
+      "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=900&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=900&q=80&auto=format&fit=crop"
     ]
   }
 ]
